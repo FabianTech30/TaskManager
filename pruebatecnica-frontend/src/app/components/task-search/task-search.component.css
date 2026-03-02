@@ -1,0 +1,38 @@
+.panel {
+  background: #ffffff;
+  border: none;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 14px rgba(17, 24, 39, 0.06);
+}
+
+.search-panel label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.search-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.search-actions input {
+  width: 220px;
+}
+
+.error-text {
+  color: #b42318;
+  margin-top: 8px;
+  display: block;
+}
+
+@media (max-width: 700px) {
+  .search-actions input {
+    width: 100%;
+  }
+}

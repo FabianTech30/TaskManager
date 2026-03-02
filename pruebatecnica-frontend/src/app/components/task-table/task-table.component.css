@@ -1,0 +1,17 @@
+.panel {
+  background: #ffffff;
+  border: none;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 14px rgba(17, 24, 39, 0.06);
+}
+
+.table-panel {
+  overflow-x: auto;
+}
+
+.row-actions {
+  display: flex;
+  gap: 4px;
+}

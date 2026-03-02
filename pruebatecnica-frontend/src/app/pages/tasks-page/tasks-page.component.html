@@ -1,0 +1,27 @@
+<main class="page">
+  <app-task-header (addTask)="openCreateDialog()"></app-task-header>
+
+  <app-task-search
+    [(searchId)]="searchId"
+    [searchError]="searchError"
+    [pageError]="pageError"
+    (search)="searchTaskById()"
+    (clear)="clearSearch()"
+  ></app-task-search>
+
+  <app-task-table [tasks]="visibleTasks" [loading]="loading" (editTask)="openEditDialog($event)" (deleteTask)="deleteTask($event)">
+  </app-task-table>
+
+  <app-task-form-dialog
+    [visible]="dialogVisible"
+    (visibleChange)="dialogVisible = $event"
+    [isEditMode]="isEditMode"
+    [taskForm]="taskForm"
+    [statusOptions]="statusOptions"
+    [today]="today"
+    [formInfo]="formInfo"
+    [formError]="formError"
+    (saveTask)="saveTask()"
+  >
+  </app-task-form-dialog>
+</main>

@@ -1,0 +1,17 @@
+<section class="panel search-panel">
+  <label for="taskSearchId">Search by id</label>
+  <div class="search-actions">
+    <input
+      pInputText
+      id="taskSearchId"
+      type="number"
+      [ngModel]="searchId"
+      (ngModelChange)="onSearchIdChange($event)"
+      placeholder="Write task id"
+    />
+    <p-button label="Search" icon="pi pi-search" (onClick)="onSearch()"></p-button>
+    <p-button label="Clear" severity="secondary" text="true" (onClick)="onClear()"></p-button>
+  </div>
+  <small class="error-text" *ngIf="searchError">{{ searchError }}</small>
+  <small class="error-text" *ngIf="pageError">{{ pageError }}</small>
+</section>

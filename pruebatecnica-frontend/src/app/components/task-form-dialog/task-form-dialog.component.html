@@ -1,0 +1,42 @@
+<p-dialog
+  [header]="isEditMode ? 'Edit Task' : 'Add Task'"
+  [visible]="visible"
+  (visibleChange)="onVisibleChange($event)"
+  [modal]="true"
+  [style]="{ width: '36rem' }"
+>
+  <div class="task-form">
+    <label for="taskTitle">Title</label>
+    <input pInputText id="taskTitle" [(ngModel)]="taskForm.title" maxlength="120" placeholder="Write title" />
+
+    <label for="taskDescription">Description</label>
+    <textarea
+      pTextarea
+      id="taskDescription"
+      rows="4"
+      [(ngModel)]="taskForm.description"
+      maxlength="500"
+      placeholder="Write description"
+    ></textarea>
+
+    <label for="taskStatus">Status</label>
+    <p-select
+      id="taskStatus"
+      [options]="statusOptions"
+      [(ngModel)]="taskForm.status"
+      optionLabel="label"
+      optionValue="value"
+    ></p-select>
+
+    <label for="taskDate">Task Date</label>
+    <input pInputText id="taskDate" type="date" [(ngModel)]="taskForm.taskDate" [min]="today" />
+
+    <small class="info-text">{{ formInfo }}</small>
+    <small class="error-text" *ngIf="formError">{{ formError }}</small>
+
+    <div class="dialog-buttons">
+      <p-button label="Cancel" severity="secondary" text="true" (onClick)="onCancel()"></p-button>
+      <p-button [label]="isEditMode ? 'Update' : 'Save'" (onClick)="onSave()"></p-button>
+    </div>
+  </div>
+</p-dialog>

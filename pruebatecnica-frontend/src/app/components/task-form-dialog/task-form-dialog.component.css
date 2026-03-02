@@ -1,0 +1,28 @@
+.task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.task-form input,
+.task-form textarea,
+.task-form p-select {
+  width: 100%;
+}
+
+.dialog-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.info-text {
+  color: #374151;
+}
+
+.error-text {
+  color: #b42318;
+  margin-top: 8px;
+  display: block;
+}

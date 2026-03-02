@@ -1,0 +1,46 @@
+<section class="panel table-panel">
+  <p-table [value]="tasks" [loading]="loading" [tableStyle]="{ 'min-width': '980px' }">
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Id</th>
+        <th>Title</th>
+        <th>Description</th>
+        <th>Status</th>
+        <th>Task Date</th>
+        <th>Created At</th>
+        <th>Updated At</th>
+        <th>Actions</th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-task>
+      <tr>
+        <td>{{ task.id }}</td>
+        <td>{{ task.title }}</td>
+        <td>{{ task.description || '-' }}</td>
+        <td>{{ task.status }}</td>
+        <td>{{ task.taskDate | date: 'mediumDate' }}</td>
+        <td>{{ task.createdAt | date: 'short' }}</td>
+        <td>{{ task.updatedAt | date: 'short' }}</td>
+        <td>
+          <div class="row-actions">
+            <p-button label="Edit" icon="pi pi-pencil" text="true" (onClick)="onEditTask(task)"></p-button>
+            <p-button
+              label="Delete"
+              icon="pi pi-trash"
+              severity="danger"
+              text="true"
+              (onClick)="onDeleteTask(task)"
+            ></p-button>
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="8">No tasks found.</td>
+      </tr>
+    </ng-template>
+  </p-table>
+</section>
